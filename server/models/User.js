@@ -46,7 +46,7 @@ const UserSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 // Auto-generate passportId for patients before saving
-UserSchema.pre('save', async function (next) {
+UserSchema.pre('save', async function () {
   if (this.isNew && this.role === 'patient' && !this.passportId) {
     let id;
     let exists = true;
@@ -56,7 +56,6 @@ UserSchema.pre('save', async function (next) {
     }
     this.passportId = id;
   }
-  next();
 });
 
 module.exports = mongoose.model('User', UserSchema);
